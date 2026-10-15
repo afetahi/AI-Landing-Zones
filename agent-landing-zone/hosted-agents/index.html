@@ -1,0 +1,1595 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for AI Landing Zones">
+      
+      
+        <meta name="author" content="Microsoft">
+      
+      
+      
+        <link rel="prev" href="../network-isolation/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../media/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Hosted agents - AI Landing Zones</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hosted-agents" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Landing Zones" class="md-header__button md-logo" aria-label="AI Landing Zones" data-md-component="logo">
+      
+  <img src="../../media/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Landing Zones
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hosted agents
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Azure/AI-Landing-Zones" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Landing Zones" class="md-nav__button md-logo" aria-label="AI Landing Zones" data-md-component="logo">
+      
+  <img src="../../media/logo.svg" alt="logo">
+
+    </a>
+    AI Landing Zones
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Azure/AI-Landing-Zones" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whatisnew/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Landing Zone
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent Landing Zone
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/design-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-full-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy full stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-infra-only/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy infra only
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosted agents
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosted agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topologies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deploy-with-a-hosted-topology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy with a hosted topology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deploy with a hosted topology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#redeploy-the-same-image-or-prepare-a-new-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redeploy the same image or prepare a new one
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bootstrap-the-agents-runtime-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bootstrap the agent's runtime access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calling-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calling the agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Calling the agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configure-the-uis-delegated-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure the UI's delegated authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocol-and-caller-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol and caller access
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-tls-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration TLS compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telemetry-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telemetry content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switch-back-to-classic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch back to classic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-your-own-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-bicep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with Bicep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../portal/Readme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terraform implementation status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/cost-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#topologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Topologies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deploy-with-a-hosted-topology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy with a hosted topology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deploy with a hosted topology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#redeploy-the-same-image-or-prepare-a-new-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redeploy the same image or prepare a new one
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bootstrap-the-agents-runtime-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bootstrap the agent's runtime access
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calling-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calling the agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Calling the agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configure-the-uis-delegated-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure the UI's delegated authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocol-and-caller-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol and caller access
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-tls-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration TLS compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telemetry-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Telemetry content
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switch-back-to-classic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switch back to classic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="hosted-agents">Hosted agents</h1>
+<p>Agent Landing Zone can run the Agent App Orchestrator in two ways: as a <strong>Foundry hosted agent</strong> in Foundry Agent Service, or as a <strong>Container App</strong> (the classic topology). The topology is selected with <code>DEPLOYMENT_TOPOLOGY</code>.</p>
+<p>Ingestion is a separate choice: <code>DEPLOY_INGESTION_CONTAINER_APP</code> defaults to
+<code>false</code> for fresh environments and retains the prior selection in existing
+ones. Both hosted topologies and classic orchestration support the selected
+ingestion path. Disabling the ingestion app preserves chat, delegated
+authentication, retrieval and document authorization with the UI v3.3.0
+gate, but disables conversation attachments. Native ingestion applies only to
+supported, configured Foundry IQ sources and is not feature-equivalent to
+the optional app. See
+<a href="../configuration/#ingestion-application-selection">Ingestion application selection</a>.</p>
+<p>Ingestion-free hosted and classic deployments require the platform v4.3.0 /
+UI v3.3.0 manifest-pinned combination. Follow the
+<a href="../operations/#upgrade-ingestion-selection-to-v430">versioned migration</a>.
+On v4.2.3 / UI v3.2.2, retain <code>DEPLOY_INGESTION_CONTAINER_APP=true</code>.
+That older UI does not consume the flag to gate uploads.
+In the UI v3.3.0 contract, a missing flag
+retains legacy behavior. <code>false</code> gates controls and server/client upload
+paths, while <code>true</code> retains existing eligibility checks. This is not a native
+conversation upload implementation or a change to classic/hosted selection.</p>
+<p>Enabling the app is necessary for conversation uploads, not sufficient for
+every caller to upload. The UI retains authenticated-mode eligibility,
+rejects anonymous Copilot uploads, and enforces its supported file types
+and size/count limits. Native source ingestion does not replace this path.</p>
+<h2 id="topologies">Topologies</h2>
+<table>
+<thead>
+<tr>
+<th><code>DEPLOYMENT_TOPOLOGY</code></th>
+<th>Orchestrator runs as</th>
+<th>Administrative panel</th>
+<th>Application Cosmos DB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hosted-no-panel</code> (default)</td>
+<td>Foundry hosted agent</td>
+<td>Not deployed</td>
+<td>Not deployed</td>
+</tr>
+<tr>
+<td><code>hosted-panel</code></td>
+<td>Foundry hosted agent</td>
+<td>Deployed</td>
+<td>Deployed</td>
+</tr>
+<tr>
+<td><code>classic</code></td>
+<td>Container App</td>
+<td>Not applicable</td>
+<td>Deployed</td>
+</tr>
+</tbody>
+</table>
+<p>The table describes the bundled application in its resolved topology, not
+every resource that might remain after a migration. In <code>hosted-panel</code>,
+Cosmos stores owner-index and feedback metadata, not hosted chat transcripts.
+History and continuity require their own configuration. Selecting the
+ingestion app does not enable either feature.
+Foundry Agent Service can provision its own backing Cosmos DB separately.
+Omitting application Cosmos DB does not mean that no Cosmos DB resource
+exists anywhere in the foundation.</p>
+<p>How the topology is resolved:</p>
+<ul>
+<li>An explicit <code>DEPLOYMENT_TOPOLOGY</code> value always wins.</li>
+<li>A new environment gets <code>hosted-no-panel</code>.</li>
+<li>An environment that already recorded a topology keeps it.</li>
+<li>An older environment with no topology marker is treated as <code>classic</code>, so an existing deployment is never switched silently.</li>
+</ul>
+<p>To choose a topology before the first provision:</p>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>DEPLOYMENT_TOPOLOGY<span class="w"> </span>hosted-panel
+</code></pre></div>
+<h2 id="deploy-with-a-hosted-topology">Deploy with a hosted topology</h2>
+<p>A first bundled hosted deployment has four stages. Provisioning prepares
+the foundation and immutable deployment handoff. It does not create or run
+the data-plane agent version. Image preparation builds the manifest-pinned
+orchestrator and records its digest. A second provision materializes that
+digest in the handoff, and deployment creates the hosted agent version.</p>
+<p>Run these commands from the platform repository root, with the intended
+environment selected and the <a href="../deploy-full-stack/#prerequisites">deployment prerequisites</a>
+in place:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Create the platform and Foundry prerequisites, then run post-provision</span>
+azd<span class="w"> </span>provision
+
+<span class="c1"># 2. Build the orchestrator image and record its digest</span>
+pwsh<span class="w"> </span>scripts/prepareHostedDeployment.ps1<span class="w">     </span><span class="c1"># or: ./scripts/prepareHostedDeployment.sh</span>
+
+<span class="c1"># 3. Provision the immutable deploy handoff with the recorded digest</span>
+azd<span class="w"> </span>provision
+
+<span class="c1"># 4. Create the hosted agent version and deploy the selected applications</span>
+azd<span class="w"> </span>deploy
+</code></pre></div>
+<p>Starting a fresh hosted environment with <code>azd up</code> runs provisioning, but
+its deploy stage stops because the image handoff is incomplete. Continue
+with steps 2 through 4. Preparation alone is not enough: its output tells
+you to provision again before deploying.</p>
+<p>With <code>DEPLOYMENT_TOPOLOGY=classic</code>, <code>azd up</code> can run the complete workflow
+when authentication, quota, configuration and network prerequisites are
+ready. It is not an unconditional application-readiness guarantee.</p>
+<p>During step 4 the hosted deployment:</p>
+<ol>
+<li>Runs <code>azd deploy orchestrator-agent</code> from <code>hosted-agent/</code>. The service-level post-deploy hook discovers the actual runtime principal and bootstraps its access.</li>
+<li>Sends a greeting smoke-test request with <code>azd ai agent invoke</code> and checks that the protocol response completes successfully.</li>
+<li>Publishes <code>HOSTED_AGENT_BASE_URL</code> to the environment and to App Configuration.</li>
+<li>Validates and activates conversation continuity when requested, then deploys the remaining selected components.</li>
+<li>Publishes the hosted routing and cutover markers only after the selected deployments succeed.</li>
+</ol>
+<p>A failed greeting or component deployment blocks cutover. A successful
+greeting exercises configuration and model access, not real-user login,
+OBO, citations or document allow/deny behavior.</p>
+<div class="admonition note">
+<p class="admonition-title">Network isolation</p>
+<p>With <code>NETWORK_ISOLATION=true</code>, images are built by the ACR Tasks agent pool inside the virtual network. See <a href="../network-isolation/#image-builds-in-isolated-deployments">Image builds in isolated deployments</a>.</p>
+</div>
+<h3 id="redeploy-the-same-image-or-prepare-a-new-one">Redeploy the same image or prepare a new one</h3>
+<p>For an already-provisioned handoff with the same image digest and compatible
+source pin, run <code>azd deploy</code> again. It reuses the immutable image rather than
+rebuilding the hosted orchestrator. Runtime environment changes declared
+in <code>hosted-agent/azure.yaml</code>, such as the TLS profile or telemetry-content
+flag, can create a new agent version with that same digest.</p>
+<p>When the manifest's orchestrator source commit changes, run
+<code>prepareHostedDeployment</code>, <code>azd provision</code>, and <code>azd deploy</code> again.
+Preparation rebuilds a generated image whose recorded source commit no
+longer matches the manifest. It reuses a generated digest when the source
+commit and startup-command hash match. Provisioning rejects a generated
+digest recorded against a different manifest source commit.
+Do not skip that provision after a source change. Deploy-only validation
+checks the digest and Foundry context, not the generated image's source
+commit against the newly selected manifest.</p>
+<p>An explicitly supplied digest without generated-source provenance is
+treated as operator-managed and is not rebuilt automatically. The
+preparation script's <code>--image-version sha256:&lt;64-hex-characters&gt;</code> option
+also skips building and clears generated-image provenance. Verify the
+image's compatibility and availability yourself, then provision the
+handoff before deploying it. Do not assume that changing the platform tag
+replaces an operator-managed image.</p>
+<p>After an infrastructure-only deployment, the first provision and
+post-provision configuration are not sufficient to start hosted
+applications. Complete preparation, the second provision, and deployment.</p>
+<h2 id="validation-rules">Validation rules</h2>
+<p>The deployment stops early when the hosted configuration is invalid:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HOSTED_AGENT_IMAGE_VERSION</code></td>
+<td>Must be an image digest, <code>sha256:</code> followed by 64 hexadecimal characters. Tags are rejected.</td>
+</tr>
+<tr>
+<td><code>HOSTED_AGENT_RESOURCE_SCOPE</code></td>
+<td>Must end with <code>/.default</code>.</td>
+</tr>
+<tr>
+<td><code>HOSTED_AGENT_STARTUP_COMMAND</code></td>
+<td>Fixed to the orchestrator entry point. A different value is rejected.</td>
+</tr>
+</tbody>
+</table>
+<p><code>prepareHostedDeployment</code> sets the hosted digest for you.
+For custom definitions, the root hook sets <code>AGENTLZ_IMAGE_DIGEST</code> from
+<code>source.imageDigest</code>. Neither is interchangeable with
+<code>HOSTED_AGENT_IMAGE_VERSION</code>. See
+<a href="../build-your-own-app/">Custom applications</a>.</p>
+<p>Other hosted settings:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HOSTED_AGENT_SSE_IDLE_TIMEOUT_SECONDS</code></td>
+<td>Idle timeout for streamed responses. Default <code>60</code>.</td>
+</tr>
+<tr>
+<td><code>HOSTED_CONTINUITY_ENABLED</code></td>
+<td>Requests UI-managed conversation continuity. Default <code>false</code>. Requires a hosted topology and successful activation.</td>
+</tr>
+<tr>
+<td><code>PRESERVE_CLASSIC_RUNTIME</code></td>
+<td><code>true</code> keeps the classic orchestrator Container App while an existing environment moves to hosted. Default <code>false</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>During a migration that preserves classic routing, the runtime selector
+stays classic until <code>HOSTED_AGENT_BASE_URL</code>, a valid image digest, and
+<code>HOSTED_CUTOVER_COMPLETE=true</code> are all present. These markers record hook
+completion, not full user acceptance. Removing an old runtime is a separate
+operator decision.</p>
+<p>The full list of hosted defaults is in <a href="../configuration/#hosted-agent">Configuration</a>.</p>
+<p>The bundled child <code>hosted-agent/azure.yaml</code> fixes the agent name, CPU,
+memory, protocols and startup command as literal agent-definition fields.
+The corresponding <code>HOSTED_AGENT_*</code> inputs used by provisioning do not
+automatically customize those fields in the deployed version. Keep any
+deliberate child-definition changes compatible with the provisioning
+contract. A custom startup command is rejected.</p>
+<h2 id="bootstrap-the-agents-runtime-access">Bootstrap the agent's runtime access</h2>
+<p>The bundled hosted post-deploy hook discovers the actual agent runtime principal and
+assigns App Configuration Data Reader on the store and Cognitive Services
+OpenAI User on the Foundry account. If <code>AUDIT_HMAC_KEY</code> is configured as a
+Key Vault reference, it also plans Key Vault Secrets User on that individual
+secret. This is a closed bootstrap role set, not all component capability
+profiles or a caller-access grant. The deployment principal must be able to create those role assignments,
+or an authorized administrator must reconcile the exact read-only plan first.
+To rerun the idempotent bootstrap, use the repository root:</p>
+<div class="highlight"><pre><span></span><code>./scripts/bootstrapHostedAccess.sh
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">pwsh</span> <span class="n">scripts</span><span class="p">/</span><span class="n">bootstrapHostedAccess</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+<p>The script reads <code>AGENTLZ_HOSTED_PROJECT</code> (default <code>hosted-agent</code>) and
+<code>AGENTLZ_HOSTED_SERVICE</code> (default <code>orchestrator-agent</code>) and assigns the runtime
+roles. The root deployment hook, not this bootstrap script, performs the
+greeting smoke afterward.</p>
+<p>To review role assignments before applying them, run from the repository root
+with <code>AZURE_ENV_NAME</code> set to the selected environment:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>config.deployment.hosted_access<span class="w"> </span>--azd-env<span class="w"> </span>--plan
+python<span class="w"> </span>-m<span class="w"> </span>config.deployment.hosted_access<span class="w"> </span>--azd-env<span class="w"> </span>--apply
+</code></pre></div>
+<p><code>--azd-env</code> is a flag that loads the selected environment. It does not accept
+an environment name. ARM grant visibility does not prove data-plane readiness.
+Allow propagation, rerun bootstrap and retry the root deployment before
+authorizing cutover. A connected runner without role-management permission
+does not need Owner: an authorized administrator can apply only the exact
+grants in the plan. Never remove unrelated assignments to recover.</p>
+<p>The foundation's Foundry project identity pulls the image. The deployed
+agent's runtime principal, the deployment principal and a delegated caller
+are separate identities with separate permissions. For custom hosted
+services, deployment reconciles the component's declared capability profiles
+against the discovered runtime principal. See
+<a href="../troubleshooting/#custom-hosted-image-pull-fails-with-a-classic-bundled-orchestrator">Custom hosted image-pull recovery</a>.</p>
+<h2 id="calling-the-agent">Calling the agent</h2>
+<h3 id="configure-the-uis-delegated-authentication">Configure the UI's delegated authentication</h3>
+<p>The default UI mode is <code>HOSTED_AGENT_AUTH_MODE=user_delegated</code>. It exchanges
+the signed-in user's access token through OAuth on-behalf-of (OBO). It does
+not fall back to the UI's managed identity. Before starting the UI, configure
+these keys in App Configuration with label <code>agent-lz</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Required value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OAUTH_AZURE_AD_CLIENT_ID</code></td>
+<td>Client ID of the application's confidential Entra registration.</td>
+</tr>
+<tr>
+<td><code>OAUTH_AZURE_AD_TENANT_ID</code></td>
+<td>Tenant containing the application registration.</td>
+</tr>
+<tr>
+<td><code>OAUTH_AZURE_AD_CLIENT_SECRET</code></td>
+<td>Key Vault reference to the client credential, never plaintext.</td>
+</tr>
+<tr>
+<td><code>OAUTH_AZURE_AD_SCOPES</code></td>
+<td><code>api://&lt;client-id&gt;/user_impersonation openid profile offline_access</code> for the UI's single-token login.</td>
+</tr>
+<tr>
+<td><code>CHAINLIT_URL</code></td>
+<td>Canonical HTTPS frontend URL, without a trailing slash, matching the registered callback origin.</td>
+</tr>
+</tbody>
+</table>
+<p>Expose the application's <code>user_impersonation</code> API scope, request access tokens
+version 2, and register the UI's HTTPS
+<code>/auth/oauth/azure-ad/callback</code> redirect URI. Configure and consent the
+downstream delegated permissions needed for the deployed Foundry audience
+separately. The UI's own API scope is not proof of Foundry OBO consent, and a
+Microsoft Graph token is not a replacement for the UI API token.</p>
+<p>Behind TLS-terminating ingress, set <code>CHAINLIT_URL</code> explicitly before starting
+the UI. Verify that <code>/auth/oauth/azure-ad</code> redirects to Entra with an HTTPS
+<code>redirect_uri</code> that exactly matches the registered callback. An HTTP callback
+behind an HTTPS frontend is not a consent problem. Correct the canonical URL
+and restart the UI rather than registering an insecure callback.</p>
+<p>For <code>hosted-panel</code> with the optional ingestion app selected, that app also requires the OAuth tenant and client ID.
+The administrative panel has no development authentication bypass. Respect
+the tenant's credential-lifetime policy, record the credential expiration,
+and rotate the Key Vault credential before it expires. A persistent
+<code>CHAINLIT_AUTH_SECRET</code>, preferably Key Vault-backed, avoids session resets
+caused by replacing a temporary generated signing secret on restart.</p>
+<p>After configuration, verify the intended image revisions are healthy and
+that unauthenticated panel data requests are rejected. Complete an actual
+user login, OBO invocation, and document-authorization checks before declaring
+end-to-end acceptance. A managed-identity greeting or login redirect alone
+does not prove these checks.</p>
+<h3 id="protocol-and-caller-access">Protocol and caller access</h3>
+<ul>
+<li>The <strong>Responses 2.0.0</strong> adapter is stateless. A non-null <code>previous_response_id</code> fails with HTTP 422. Top-level <code>conversation</code> and other unhandled routing or sampling fields are ignored, not used to load history. Send the complete, bounded, ordered input on each request, ending with the current user message.</li>
+<li>The <strong><code>/invocations</code></strong> endpoint is supported and is the path used by the pinned UI, with <code>api-version=v1</code>.</li>
+<li>An <code>/invocations</code> <code>conversation_id</code> is a label for conversation-scoped retrieval, not permission to load managed history. Its presence does not make the runtime stateful.</li>
+<li>A caller that uses a delegated user identity needs the Foundry user role on the project <strong>and</strong> access to the agent.</li>
+<li>Disabled panel history surfaces return HTTP 503. Panel history requires <code>DEPLOY_ADMINISTRATIVE_PANEL</code>, <code>PANEL_HISTORY_ENABLED</code> and hosted continuity, with their authentication and owner checks. Continuity is a separate UI-coordinated feature, not a generic runtime history endpoint.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Coordinated runtime corrections</p>
+<p>The corrections below are included in Agent Landing Zone <strong>v4.2.3</strong>, with
+<strong>agent-app-ui v3.2.2</strong> and <strong>agent-app-orchestrator v5.2.1</strong>.
+These corrections remain in the v4.3.0 pinned combination. Adopt the
+coordinated umbrella release and hosted deployment definition.
+Updating an environment variable alone does not update an existing image.</p>
+</div>
+<p>The corrected UI calls <code>/invocations?api-version=v1</code> and accepts the
+<code>response.created</code> identifier in <code>response.conversation.id</code>, retaining
+compatibility with <code>response.conversation_id</code>. Malformed or conflicting
+identifiers fail explicitly rather than continuing under an unknown conversation.
+This does not change the stateless Responses protocol.</p>
+<p>For <code>CHAT_BACKEND=hosted_agent</code>, the pinned UI does not register the classic
+orchestrator/Dapr history data layer. OAuth login, chat and feedback callbacks
+remain available. Without continuity, multi-turn context within the active session is not durable
+history after a reload, browser restart or new chat. Use the separately supported
+continuity configuration where applicable. The classic backend retains its
+existing history integration.</p>
+<p>Continuity is disabled by default. When enabled and activated, the UI
+coordinates managed Conversations reads and writes with owner binding and
+agent-scoped permissions, then sends an authorized transcript to the
+stateless runtime. It does not give the hosted container general history
+access or restore the classic Chainlit history data layer. The panel's
+Cosmos owner index and feedback remain metadata, not a second transcript
+store. A topology choice, greeting or enabled flag alone does not prove
+durable history or cross-user isolation.</p>
+<h2 id="configuration-tls-compatibility">Configuration TLS compatibility</h2>
+<p>The corrected orchestrator supports an opt-in bootstrap profile for environments
+where App Configuration or Key Vault TLS handshakes stall after connectivity has
+been verified. <code>APP_CONFIG_TLS_COMPATIBILITY</code> defaults to <code>false</code>, retaining the
+SDK's normal transport. When explicitly <code>true</code>, the profile uses P-256 and TCP
+MSS 1200 only for the configured App Configuration and application Key Vault
+endpoints. It retains certificate and hostname verification, custom CA bundles,
+TLS 1.2 or later (including TLS 1.3), the existing credentials and retry policy.
+It neither grants access nor changes retrieval authorization. This profile
+belongs to the orchestrator configuration loader, not the UI, ingestion app
+or every outbound HTTP client.</p>
+<p>The foundation exports the deployed vault's actual <code>KEY_VAULT_URI</code>. The bundled
+hosted definition passes it to the container alongside the profile flag. For an
+existing foundation, refresh outputs only after the additive output has been
+provisioned. For an externally managed vault, supply its actual HTTPS URI.
+Enabling the profile without <code>KEY_VAULT_URI</code>, or using a flag other than <code>true</code>
+or <code>false</code>, fails startup explicitly.</p>
+<p>With the corrected image and hosted definition selected, opt in using:</p>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>APP_CONFIG_TLS_COMPATIBILITY<span class="w"> </span><span class="nb">true</span>
+azd<span class="w"> </span>deploy
+</code></pre></div>
+<p>Changing this environment variable creates a new hosted-agent version. It does
+not mutate a running version. Roll back the profile with
+<code>azd env set APP_CONFIG_TLS_COMPATIBILITY false</code> and redeploy. Do not enable it
+globally, disable certificate verification or infer a proven MTU root cause from
+a successful compatibility test. See
+<a href="../troubleshooting/#hosted-configuration-tls-handshake-stalls">TLS handshake stalls</a>.</p>
+<h2 id="telemetry-content">Telemetry content</h2>
+<p>Prompt and completion content is not recorded in telemetry by default. Turn it on only where storing that content in Application Insights is allowed by your policies.</p>
+<h2 id="switch-back-to-classic">Switch back to classic</h2>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>DEPLOYMENT_TOPOLOGY<span class="w"> </span>classic
+azd<span class="w"> </span>up
+</code></pre></div>
+<p>The older flag <code>DEPLOY_HOSTED_AGENT_ORCHESTRATION=false</code> selects classic
+when <code>DEPLOYMENT_TOPOLOGY</code> is not set and the legacy flag pair is consistent.
+Verify the resolved topology, healthy classic revision and source bindings.
+Switching topology does not select ingestion or delete the hosted agent.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../deploy-full-stack/">Deploy full stack</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+<li><a href="../troubleshooting/">Troubleshooting</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <div style="
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  text-align: center;
+  font-size: 0.95em;
+  padding: 1em 0;
+">
+  © 2026 Azure AI Landing Zones
+</div>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.icon", "content.iconify", "navigation.tracking", "content.code.annotate", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

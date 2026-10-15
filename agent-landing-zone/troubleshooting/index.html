@@ -1,0 +1,2117 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for AI Landing Zones">
+      
+      
+        <meta name="author" content="Microsoft">
+      
+      
+      
+        <link rel="prev" href="../operations/">
+      
+      
+        <link rel="next" href="../../architecture/cost-guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../media/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Troubleshooting - AI Landing Zones</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#troubleshooting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Landing Zones" class="md-header__button md-logo" aria-label="AI Landing Zones" data-md-component="logo">
+      
+  <img src="../../media/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Landing Zones
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Troubleshooting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Azure/AI-Landing-Zones" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Landing Zones" class="md-nav__button md-logo" aria-label="AI Landing Zones" data-md-component="logo">
+      
+  <img src="../../media/logo.svg" alt="logo">
+
+    </a>
+    AI Landing Zones
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Azure/AI-Landing-Zones" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whatisnew/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Landing Zone
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent Landing Zone
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/design-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-full-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy full stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-infra-only/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy infra only
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-isolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network isolation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hosted-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hosted agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-your-own-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-bicep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with Bicep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../portal/Readme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy with Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deploy-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terraform implementation status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#deploy-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy stage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deploy stage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hosted-deployment-is-not-prepared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted deployment is not prepared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosted-agent-deployment-returns-an-agent-permission-denial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted agent deployment returns an agent permission denial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-definition-does-not-match-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application definition does not match the environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-hosted-image-pull-fails-with-a-classic-bundled-orchestrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom hosted image pull fails with a classic bundled orchestrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-deployment-prerequisites-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private deployment prerequisites failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acr-task-agent-pool-is-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACR Task agent pool is missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#package-installation-fails-inside-the-build-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package installation fails inside the build pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stale-component-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stale component checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-component-deployment-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A component deployment fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deploy-succeeds-but-the-ui-or-administrative-panel-does-not-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy succeeds but the UI or administrative panel does not start
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provision-and-post-provision-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provision and post-provision stages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Provision and post-provision stages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#search-shared-private-links-are-not-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search shared private links are not ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingestion-selection-does-not-match-the-source-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingestion selection does not match the source configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shared-source-permission-options-are-rejected-or-unexpected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared-source permission options are rejected or unexpected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firewall-dns-proxy-is-enabled-but-clients-still-resolve-incorrectly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall DNS proxy is enabled but clients still resolve incorrectly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosted-configuration-tls-handshake-stalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted configuration TLS handshake stalls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-preflight-region-and-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search preflight region and quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quota-check-rejects-an-unchanged-existing-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quota check rejects an unchanged existing deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foundry-rejects-evaluation-api-key-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry rejects evaluation API-key creation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#administrative-panel-cannot-resolve-its-cosmos-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Administrative panel cannot resolve its Cosmos database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-endpoint-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing endpoint output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-post-provision-prerequisites-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private post-provision prerequisites failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-provision-was-deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-provision was deferred
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network_isolation-is-not-a-boolean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NETWORK_ISOLATION is not a boolean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provisioning-fails-in-azure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provisioning fails in Azure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Runtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-orchestrator-returns-http-422" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The orchestrator returns HTTP 422
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosted-chat-works-but-history-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted chat works but history is unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-application-starts-but-does-not-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The application starts but does not answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-denied-between-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access denied between services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/cost-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#deploy-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy stage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deploy stage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hosted-deployment-is-not-prepared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted deployment is not prepared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosted-agent-deployment-returns-an-agent-permission-denial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted agent deployment returns an agent permission denial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-definition-does-not-match-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application definition does not match the environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#custom-hosted-image-pull-fails-with-a-classic-bundled-orchestrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Custom hosted image pull fails with a classic bundled orchestrator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-deployment-prerequisites-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private deployment prerequisites failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acr-task-agent-pool-is-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACR Task agent pool is missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#package-installation-fails-inside-the-build-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package installation fails inside the build pool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stale-component-checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stale component checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-component-deployment-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A component deployment fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deploy-succeeds-but-the-ui-or-administrative-panel-does-not-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deploy succeeds but the UI or administrative panel does not start
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provision-and-post-provision-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provision and post-provision stages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Provision and post-provision stages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#search-shared-private-links-are-not-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search shared private links are not ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingestion-selection-does-not-match-the-source-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingestion selection does not match the source configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shared-source-permission-options-are-rejected-or-unexpected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared-source permission options are rejected or unexpected
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firewall-dns-proxy-is-enabled-but-clients-still-resolve-incorrectly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall DNS proxy is enabled but clients still resolve incorrectly
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosted-configuration-tls-handshake-stalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted configuration TLS handshake stalls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-preflight-region-and-quota" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search preflight region and quota
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quota-check-rejects-an-unchanged-existing-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quota check rejects an unchanged existing deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foundry-rejects-evaluation-api-key-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundry rejects evaluation API-key creation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#administrative-panel-cannot-resolve-its-cosmos-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Administrative panel cannot resolve its Cosmos database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#missing-endpoint-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing endpoint output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-post-provision-prerequisites-failed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private post-provision prerequisites failed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-provision-was-deferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-provision was deferred
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network_isolation-is-not-a-boolean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NETWORK_ISOLATION is not a boolean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provisioning-fails-in-azure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provisioning fails in Azure
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Runtime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-orchestrator-returns-http-422" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The orchestrator returns HTTP 422
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hosted-chat-works-but-history-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosted chat works but history is unavailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-application-starts-but-does-not-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The application starts but does not answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-denied-between-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access denied between services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p>This page lists the errors you are most likely to see, grouped by the deployment stage that raises them. Each entry shows the message, the cause, and the fix.</p>
+<p>Every stage writes its output to the terminal. Component deployments also write logs to the <code>.logs</code> folder of each component checkout.</p>
+<div class="admonition tip">
+<p class="admonition-title">Sharing diagnostics</p>
+<p>When you ask for help, share the failing command, the error message, and the specific non-secret settings involved (for example <code>NETWORK_ISOLATION</code>, <code>BUILD_MODE</code>, <code>AZURE_LOCATION</code>). Do not paste the full output of <code>azd env get-values</code>. It can contain sensitive values, endpoints and identifiers. Remove tokens, cookies, credentials, signed URLs and private environment names from diagnostics.</p>
+</div>
+<h2 id="deploy-stage">Deploy stage</h2>
+<p>The root <code>predeploy</code> hook checks the provisioned foundation and application
+binding before deploying applications. It then resolves the selected
+topology, checks private reachability and pool requirements, and validates
+the hosted handoff when applicable. The entries below group failures by
+cause, not execution order.</p>
+<h3 id="hosted-deployment-is-not-prepared">Hosted deployment is not prepared</h3>
+<p><strong>Symptom.</strong> Deploying a hosted topology stops and asks you to run the preparation script.</p>
+<p><strong>Cause.</strong> Hosted deployment needs provisioned prerequisites, an immutable
+image digest and a provisioned deploy handoff. The first provision sets
+<code>HOSTED_AGENT_PREPARED=true</code>. The preparation script records the digest,
+but only a subsequent provision materializes <code>DEPLOY_HOSTED_AGENT=true</code>.
+It does not create the data-plane agent version.</p>
+<p><strong>Fix.</strong> First provision the foundation and complete post-provision
+configuration if that has not already happened. Then run:</p>
+<div class="highlight"><pre><span></span><code>pwsh<span class="w"> </span>scripts/prepareHostedDeployment.ps1
+azd<span class="w"> </span>provision
+azd<span class="w"> </span>deploy
+</code></pre></div>
+<p>Use <code>./scripts/prepareHostedDeployment.sh</code> on a shell host. A first
+<code>azd up</code> can stop at this handoff without completing deployment. Do not set
+the output flags manually to bypass it. For an already-prepared same-image
+retry, see <a href="../hosted-agents/#redeploy-the-same-image-or-prepare-a-new-one">Hosted redeployment</a>.</p>
+<h3 id="hosted-agent-deployment-returns-an-agent-permission-denial">Hosted agent deployment returns an agent permission denial</h3>
+<p><strong>Symptom.</strong> Agent creation or lookup returns HTTP 403 and names
+<code>Microsoft.CognitiveServices/accounts/AIServices/agents/read</code> as a missing action.</p>
+<p><strong>Cause.</strong> The actual deployment principal lacks Foundry agent data-plane
+permissions. Successful private DNS/TLS checks and ARM provisioning do not
+prove agent authorization.</p>
+<p><strong>Fix.</strong> Verify the object ID in the denial against the identity used by
+<code>azd auth login</code>. An authorized administrator can grant <strong>Foundry User</strong>
+(formerly <strong>Azure AI User</strong>) at the target Foundry project scope for a runner
+that creates and updates agents. Verify the assignment, allow propagation,
+then retry. Do not substitute Azure AI Developer, which targets workspace/hub
+scenarios, or grant resource-group Owner. See
+<a href="../network-isolation/#complete-the-deployment-from-a-connected-host">Connected-host deployment</a>.
+This authoring role is not delegated-user/OBO acceptance evidence.</p>
+<h3 id="application-definition-does-not-match-the-environment">Application definition does not match the environment</h3>
+<p><strong>Symptom.</strong> <code>predeploy</code> exits with code <code>2</code> after validating the application definition.</p>
+<p><strong>Cause.</strong> The selected definition's application ID differs from
+<code>AGENTLZ_APP_ID</code> in the environment binding. An invalid definition instead
+fails validation with exit code <code>1</code>. A custom <code>azure.ai.agent</code> component does not, by itself,
+require changing the bundled orchestrator from classic to hosted topology.</p>
+<p><strong>Fix.</strong> Restore the matching definition. Use a separate environment for a
+different application ID rather than deleting the binding to bypass the
+check. A custom definition must be selected before
+the first provision, not merely before the first deploy. Changing the
+bundled topology is not a generic fix for an application-ID mismatch.
+See <a href="../build-your-own-app/">Custom applications</a>.</p>
+<h3 id="custom-hosted-image-pull-fails-with-a-classic-bundled-orchestrator">Custom hosted image pull fails with a classic bundled orchestrator</h3>
+<p><strong>Symptom.</strong> A custom <code>azure.ai.agent</code> service cannot activate its private
+image, even though the selected environment has Foundry project and registry
+outputs.</p>
+<p><strong>Cause.</strong> Before the correction tracked in
+<a href="https://github.com/Azure/agent-landing-zone/pull/779">agent-landing-zone#779</a>,
+a custom hosted definition with a classic bundled orchestrator could leave
+<code>prepareHostedAgent=false</code>. This omits the existing declarative <code>AcrPull</code>
+assignment for the foundation's Foundry project managed identity. Publishing
+the endpoint or reconciling per-instance capability profiles does not replace
+that foundation image-pull preparation.</p>
+<p><strong>Fix.</strong> The correction shipped in v4.2.3 and is included in v4.3.0.
+Composition now selects hosted foundation preparation for a custom hosted
+component even when the bundled orchestrator remains classic. It does not
+enable the bundled hosted orchestrator or change classic routing.</p>
+<p>For an environment provisioned before the correction, use the complete
+shipped platform release, select the same environment, and keep the same
+application definition and immutable image. From the platform repository
+root, run <code>azd hooks run preup</code>, <code>azd provision</code>, <code>azd env refresh</code>, then
+<code>azd deploy</code>. Use a VNet-connected host for private environments. Provisioning
+applies the project-identity registry pull grant. Refreshing outputs alone
+cannot apply it. For external registries, verify the configured registry
+resource and its supported pull-role mode rather than assuming the default
+registry's assignment covers them.</p>
+<p>Do not grant broad roles manually, enable registry admin credentials, or
+substitute an OIDC connection or service identity for delegated-user/OBO
+authentication. Deployment still verifies the routed version and actual
+instance identity, reconciles the exact declared capability profiles, and
+only then runs the protocol greeting smoke. This is not evidence that all
+runtime identity grants precede image pull, or that recovery, first deployment,
+OBO, citations, or document allow/deny acceptance has passed. See
+<a href="../build-your-own-app/#source-pinning">Source pinning</a>.</p>
+<h3 id="private-deployment-prerequisites-failed">Private deployment prerequisites failed</h3>
+<p><strong>Message.</strong></p>
+<div class="highlight"><pre><span></span><code>Private deployment prerequisites failed. Use a VPN/VNet-connected host; RUN_FROM_JUMPBOX is not a connectivity bypass.
+</code></pre></div>
+<p><strong>Cause.</strong> <code>NETWORK_ISOLATION=true</code> and the host cannot resolve or open a TLS connection to App Configuration, or to the Foundry project endpoint for hosted topologies. The check waits up to 20 seconds per endpoint.</p>
+<p><strong>Fix.</strong> Run the deployment from the jumpbox or from a host connected through VPN or a peered VNet. Setting <code>RUN_FROM_JUMPBOX</code> does not skip this check. See <a href="../network-isolation/#verify-private-connectivity">Verify private connectivity</a>.</p>
+<h3 id="acr-task-agent-pool-is-missing">ACR Task agent pool is missing</h3>
+<p><strong>Message.</strong></p>
+<div class="highlight"><pre><span></span><code>Run 'azd env set DEPLOY_ACR_TASK_AGENT_POOL true' and 'azd provision', or set BUILD_MODE=local on a VNet-connected host with Docker.
+</code></pre></div>
+<p><strong>Cause.</strong> <code>NETWORK_ISOLATION=true</code>, the selected environment has no
+<code>ACR_TASK_AGENT_POOL</code> output, and <code>BUILD_MODE</code> is not <code>local</code>. The root hook
+stops before applications are touched. This guard also applies when a custom
+service supplies a prebuilt digest.</p>
+<p><strong>Fix (recommended).</strong> Provision the agent pool:</p>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>DEPLOY_ACR_TASK_AGENT_POOL<span class="w"> </span><span class="nb">true</span>
+azd<span class="w"> </span>provision
+azd<span class="w"> </span>deploy
+</code></pre></div>
+<p><strong>Fix (alternative for supported Container App builds).</strong> Build on a
+VNet-connected host that has Docker installed:</p>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>BUILD_MODE<span class="w"> </span><span class="nb">local</span>
+azd<span class="w"> </span>deploy
+</code></pre></div>
+<p>The jumpbox does not include Docker by default. <code>BUILD_MODE=local</code> does not
+provide a local fallback for automatic hosted image preparation or isolated
+custom source builds. Those paths still require the pool unless you
+deliberately supply a compatible, already-built immutable image. See
+<a href="../network-isolation/#image-builds-in-isolated-deployments">Image builds in isolated deployments</a>.</p>
+<h3 id="package-installation-fails-inside-the-build-pool">Package installation fails inside the build pool</h3>
+<p><strong>Symptom.</strong> An ACR run starts in the private agent pool, but package
+installation fails. For example, npm reports <code>Exit handler never called!</code>,
+followed by <code>tsc: not found</code> during the frontend build.</p>
+<p><strong>Diagnosis.</strong> Retrieve the actual failed ACR run log from a VNet-connected
+host. Correlate its timestamps and the build-agent source address with Azure
+Firewall deny logs. An existing pool and a successfully pulled base image do
+not prove that package feeds are reachable. Check the exact pinned lockfile's
+<code>resolved</code> URLs. Setting npm's registry alone does not replace those URLs.</p>
+<p><strong>Fix.</strong> The pinned orchestrator's four Microsoft npm feeds and
+<code>*.vsblob.vsassets.io</code> redirect CDN are included in the Agent Landing Zone
+default build allowlist. Confirm that the ACR Task agent pool and
+<code>extendFirewallForAcrTaskBuilds</code> are enabled and that the updated firewall
+configuration has been provisioned. <code>packages.microsoft.com</code> is already
+allowed by the OS-package rule. Do not add it as a missing host.
+For other dependencies, if firewall logs confirm blocked package hosts, add only the required
+feeds and their verified download CDN to
+<code>parameters.additionalAcrTaskBuildFqdns.value</code> in <code>main.parameters.json</code>,
+provision, and retry the same pinned source. See
+<a href="../network-isolation/#application-specific-package-feeds">Application-specific package feeds</a>.
+Keep the exception confined to build-subnet HTTPS traffic. Do not upgrade npm
+speculatively or treat a later missing compiler as proof of a dependency
+version defect.</p>
+<h3 id="stale-component-checkout">Stale component checkout</h3>
+<p><strong>Message</strong> contains <code>Remove or relocate the stale sibling checkout</code>.</p>
+<p><strong>Cause.</strong> <code>predeploy</code> uses sibling checkouts for bundled Container App
+components. A folder with the component's name already exists at a different
+commit from the manifest pin. Do not assume that matching <code>HEAD</code> also proves
+that the checkout has no local modifications.</p>
+<p><strong>Fix.</strong> Inspect and preserve any local work, then move the folder named in
+the message and run <code>azd deploy</code> again to obtain the pinned checkout. Delete
+it only if you have confirmed it contains nothing you need. Keep component
+development in a separate folder.</p>
+<h3 id="a-component-deployment-fails">A component deployment fails</h3>
+<p><strong>Cause.</strong> The build or the container app update for one component failed.</p>
+<p><strong>Fix.</strong> Open the newest file in the <code>.logs</code> folder of that component checkout. Common causes are a registry that the build host cannot reach (see the agent pool entry above) or a missing role assignment for your identity on the registry.</p>
+<h3 id="deploy-succeeds-but-the-ui-or-administrative-panel-does-not-start">Deploy succeeds but the UI or administrative panel does not start</h3>
+<p><strong>Symptom.</strong> Child deployment commands return success, but the latest
+application revision is unhealthy. The UI reports missing
+<code>OAUTH_AZURE_AD_CLIENT_ID</code>, <code>OAUTH_AZURE_AD_CLIENT_SECRET</code>, or
+<code>OAUTH_AZURE_AD_TENANT_ID</code>. A selected ingestion app reports missing OAuth panel settings.</p>
+<p><strong>Cause.</strong> Hosted UI startup validates the default user-delegated OAuth
+contract. The panel also requires Entra configuration. A previous healthy
+placeholder revision can still serve HTTP 200 while the new image fails.</p>
+<p><strong>Fix.</strong> Check the latest revision's image, health, and startup logs. Configure
+the <a href="../hosted-agents/#configure-the-uis-delegated-authentication">delegated authentication settings</a>,
+store the client credential in Key Vault, and publish only its reference
+with label <code>agent-lz</code>. Restart the intended revision and verify its health,
+the Entra login redirect, and rejection of unauthenticated panel data requests.
+Then verify real user login, OBO, and document authorization. Do not switch
+to service identity or disable the panel to turn a missing-authentication
+failure into a passing acceptance result.</p>
+<h2 id="provision-and-post-provision-stages">Provision and post-provision stages</h2>
+<h3 id="search-shared-private-links-are-not-ready">Search shared private links are not ready</h3>
+<p><strong>Symptom.</strong> Private native <code>azureBlob</code> source configuration stops with
+administrator approval instructions, denied Search reads or a readiness timeout.</p>
+<p><strong>Cause.</strong> Search-managed outbound access is not ready for the exact required
+target/group. A pending connection, a successful ARM deployment or a private
+endpoint reachable by the runner does not prove Search's outbound link is
+ready.</p>
+<p><strong>Fix.</strong> Use the reported Search resource, link name, target and group to
+investigate the exact deployment request. A pending link fails immediately:
+ask an authorized administrator to verify and approve only that request,
+following <a href="https://learn.microsoft.com/en-us/azure/search/search-indexer-howto-access-private">Microsoft's procedure, sections 2 and 3</a>,
+then rerun post-provision from a connected host. If polling times out, check the exact
+link state and allow propagation before retrying. Already-approved
+connections proceed only when the exact source link reports both <code>Approved</code>
+and <code>Succeeded</code>, without target PEC access. An approved link still
+provisioning uses a 600-second readiness budget, 10-second polling and
+requests limited to at most 30 seconds by the remaining budget. The gate
+runs before dependent Search mutation and before native source creation.
+Do not approve unrelated requests,
+grant broad Owner access, enable public network access or bypass the gate.
+See <a href="../network-isolation/#private-native-blob-ingestion">Private native Blob ingestion</a>.</p>
+<p>An ARM 401/403 stops configuration immediately. The existing runner identity
+needs <code>Microsoft.Search/searchServices/sharedPrivateLinkResources/read</code>.
+Administrator approval does not replace that Search read permission.
+Rejected/disconnected or failed links are not automatically overridden.
+The backend endpoint can belong to a Microsoft-managed tenant, so its
+target PEC ID need not be a Search or shared-link ID. Configuration does not
+auto-approve by request-message text, a name substring or an assumed
+<code>&lt;shared-link-name&gt;.&lt;GUID&gt;</code> convention. It does not enumerate target PECs.</p>
+<p>The template publishes <code>SEARCH_SHARED_PRIVATE_LINKS</code> under label <code>agent-lz</code>.
+Older short-name deployments can use the prior deterministic naming rules.
+If a bounded long name has no manifest, configuration refuses to guess its
+hash: re-provision with the updated template in a separately authorized
+deployment, then retry configuration. Paginated or unreadable target
+collections do not prevent readiness once the exact source Search links are
+<code>Approved</code> and <code>Succeeded</code>. Do not edit the manifest to authorize an unrelated
+request.</p>
+<h3 id="ingestion-selection-does-not-match-the-source-configuration">Ingestion selection does not match the source configuration</h3>
+<p><strong>Symptom.</strong> No ingestion Container App appears in a fresh environment, or
+configuration rejects an unsupported ingestion combination.</p>
+<p><strong>Cause.</strong> <code>DEPLOY_INGESTION_CONTAINER_APP=false</code> is the fresh bundled
+application default, independently of classic/hosted orchestration. Native
+ingestion requires a supported, configured Foundry IQ source. It does not
+cover all Agent App Ingestion features. Existing environments and explicit
+custom definitions retain their component intent.</p>
+<p><strong>Fix.</strong> Check the resolved component selection, retrieval backend, source
+kind and source/index bindings. If application-managed ingestion is required,
+explicitly select the app and rerun the full provisioning/deployment workflow.
+Opt-out also supports an explicitly named <code>SEARCH_RAG_INDEX_NAME</code> populated
+by an independent pipeline for <code>ai_search</code>, or for <code>foundry_iq</code> with pattern
+and kind <code>searchIndex</code>. Those modes do not acquire native ingestion merely
+because the application is omitted. Unsupported source combinations and
+enabled conversation uploads fail validation when the app is omitted.
+Do not silently remove an existing app or change UI authentication to repair
+selection. See <a href="../operations/#change-ingestion-selection-safely">Change ingestion selection safely</a>.</p>
+<p><strong>Check the version before repairing uploads.</strong> Ingestion-free operation
+requires the platform v4.3.0 / UI v3.3.0 manifest-pinned combination.
+Follow the <a href="../operations/#upgrade-ingestion-selection-to-v430">versioned migration</a>.</p>
+<p>On platform v4.2.3 / UI v3.2.2, attachments still depend on the ingestion
+application's upload endpoint. Retain or restore
+<code>DEPLOY_INGESTION_CONTAINER_APP=true</code> and use the complete workflow.
+Clearing <code>INGESTION_BASE_URL</code> or <code>DATA_INGEST_APP_ENDPOINT</code> is not an opt-out,
+and a native Search source endpoint is not an upload endpoint.
+Manually setting <code>[features.spontaneous_file_upload].enabled=false</code> is not
+a supported workaround for UI v3.2.2: authenticated startup overwrites it,
+and Entra Copilot settings independently force uploads on. Preserve the
+authentication policy. Do not select anonymous mode to hide attachments.</p>
+<p>In the UI v3.3.0 contract, a missing App Configuration key keeps legacy
+behavior. Explicit <code>false</code> hides controls and rejects server uploads and
+client preflight before endpoint/Dapr resolution. <code>true</code> retains existing
+eligibility checks. If attachments remain available after opting out,
+verify the deployed manifest-pinned UI revision and the effective key under
+label <code>agent-lz</code>, rather than changing authentication or clearing endpoints.
+Normal text chat, authentication and retrieval remain available. Native
+source ingestion does not implement conversation uploads.</p>
+<h3 id="shared-source-permission-options-are-rejected-or-unexpected">Shared-source permission options are rejected or unexpected</h3>
+<p><strong>Cause.</strong> Omitted or actual-null <code>FOUNDRY_IQ_INGESTION_PERMISSION_OPTIONS</code>
+retains <code>["rbacScope"]</code>. Explicit <code>[]</code> is not an omitted value. For active
+native Blob ingestion it selects a deliberately shared source only with
+<code>foundry_iq</code>, the <code>azureBlob</code> pattern (or historical <code>managed</code> compatibility
+alias), <code>azureBlob</code> source kind and recognized non-ADLS configuration.
+Active ADLS, source mismatches and ambiguous ADLS configuration fail closed.
+For inactive native Blob ingestion, infrastructure-published <code>[]</code> remains
+accepted as unused metadata for <code>ai_search</code> (any pattern) and
+<code>foundry_iq</code> / <code>searchIndex</code>. No native Blob source is rendered in these modes.
+This is not a shared-source opt-in. Nonempty non-ADLS Blob lists accept only
+<code>rbacScope</code> and <code>sensitivityLabels</code>.
+Malformed JSON, scalars, textual <code>null</code>, non-string/blank entries and
+unsupported names fail closed with actionable diagnostics.</p>
+<p><strong>Fix.</strong> Supply valid JSON matching the intended source policy. Do not use
+<code>[]</code> as an authentication, RBAC or private-link workaround. Restore
+<code>["rbacScope"]</code> for protected ingestion and rerun source configuration,
+then verify the resulting permission metadata and document allow/deny
+behavior. Other sources and Entra ID/OBO remain protected by their existing
+contracts. See
+<a href="../configuration/#explicit-shared-source-permission-options">Explicit shared-source permission options</a>.</p>
+<h3 id="firewall-dns-proxy-is-enabled-but-clients-still-resolve-incorrectly">Firewall DNS proxy is enabled but clients still resolve incorrectly</h3>
+<p><strong>Cause.</strong> <code>ENABLE_FIREWALL_DNS_PROXY=false</code> is the default. The opt-in applies
+only when firewall deployment and network isolation are enabled. It does not
+modify VNet or VPN DNS settings or affect build-feed egress. Proxy enablement
+does not prove that clients use the firewall or that private DNS zone links
+and forwarding are correct.</p>
+<p><strong>Fix.</strong> Check the actual client DNS server, the intended forwarding path
+and private-zone links. Keep client DNS changes deliberate and separate
+from the proxy selection. Do not redirect clients automatically or enable
+public access as a workaround. See
+<a href="../network-isolation/#opt-in-firewall-dns-proxy">Opt-in firewall DNS proxy</a>.</p>
+<h3 id="hosted-configuration-tls-handshake-stalls">Hosted configuration TLS handshake stalls</h3>
+<p><strong>Symptom.</strong> The hosted container cannot finish loading App Configuration or
+resolving its Key Vault references despite verified private connectivity.
+The compatibility correction below requires Agent Landing Zone <strong>v4.2.3</strong>
+or later with <strong>agent-app-orchestrator v5.2.1</strong> and its hosted deployment definition.</p>
+<p><strong>Diagnosis.</strong> Distinguish DNS/routing/firewall failures, TLS handshake stalls,
+and HTTP authentication/authorization responses. Verify both endpoints from the
+relevant network, the actual runtime identity and its existing minimum roles.
+Do not treat a TLS success as proof of document authorization or infer that MTU
+is the established cause of every timeout.</p>
+<p><strong>Fix.</strong> For a confirmed transport compatibility case, use the endpoint-scoped,
+verified <a href="../hosted-agents/#configuration-tls-compatibility">configuration TLS profile</a>.
+Supply the actual application <code>KEY_VAULT_URI</code>, set
+<code>APP_CONFIG_TLS_COMPATIBILITY=true</code> and deploy the corrected agent version.
+Disable the profile with <code>false</code> and redeploy to restore the SDK default.
+Never use <code>verify=False</code>, downgrade globally to TLS 1.2, change caller identity
+or broaden RBAC to disguise the failure.</p>
+<p>If bootstrap unexpectedly tries to resolve a UI-only Key Vault reference,
+check the orchestrator's null-label selector: SDK <code>None</code> selects every label,
+whereas <code>"\0"</code> selects only unlabelled settings. Use the corrected selector
+without removing existing service-specific labels or weakening vault access.
+The correction is already included in the v4.3.0 pinned combination.
+It does not imply <code>agent-lz</code>-only reads across components. See
+<a href="../configuration/#runtime-settings">actual selectors and overwrite behavior</a>.</p>
+<h3 id="search-preflight-region-and-quota">Search preflight region and quota</h3>
+<p><strong>Symptom.</strong> Foundation preflight reports Search provider availability or quota
+for <code>AZURE_LOCATION</code> even though <code>AZURE_SEARCH_LOCATION</code> selects another region,
+or accepts quota for only one service when two Search services will be created.</p>
+<p><strong>Cause.</strong> Older preflight code could check the primary region instead of
+the effective <code>searchServiceLocation</code>, or miss the Foundry Search creation
+path. Both were corrected in v4.2.3 and are included in v4.3.0. Checking only
+the primary region or only the application Search service does not match a
+deployment that creates both.</p>
+<p><strong>Fix.</strong> Verify <code>AZURE_SEARCH_LOCATION</code>. An unset or empty value uses
+<code>AZURE_LOCATION</code>. Both the general and Foundry Agent Service Search services
+use this region, and both provider availability and Search quota checks must
+use it. Quota must cover one service for <code>deploySearchService</code>, plus one for
+Foundry when <code>deployAiFoundry</code> and <code>deployAAfAgentSvc</code> are enabled and no
+<code>aiSearchResourceId</code> is supplied. If both paths create a service, quota for only
+one is insufficient. Choose a supported region with capacity or request a quota
+increase. If the installed platform still checks the wrong region or count,
+verify that the local hooks and repository-owned infrastructure match the
+shipped release. Do not treat an older preflight result as passed.
+Do not set <code>PREFLIGHT_SKIP</code> or <code>AGENTLZ_REGIONAL_PREFLIGHT_SKIP</code> to bypass it.
+See <a href="../configuration/#search-region-and-quota">Search region and quota</a>.</p>
+<h3 id="quota-check-rejects-an-unchanged-existing-deployment">Quota check rejects an unchanged existing deployment</h3>
+<p><strong>Symptom.</strong> Re-provisioning an existing environment reports less remaining
+model quota than the configured capacity, although that same account already
+has the requested deployment at that capacity.</p>
+<p><strong>Cause.</strong> In v4.2.2, both preflight gates compare the full requested capacity
+with unused regional quota. They do not credit capacity already allocated to
+the target deployment, so the second provision step of a hosted deployment
+can stop before Azure receives the incremental update.</p>
+<p><strong>Fix.</strong> Verify the selected environment, account location, deployment name,
+model/version and SKU. Do not disable preflight, reduce capacity just to pass
+the check, or delete the existing deployment. Agent Landing Zone <strong>v4.2.3</strong>
+includes the correction tracked in
+<a href="https://github.com/Azure/agent-landing-zone/pull/773">agent-landing-zone#773</a>.
+The shipped code uses one shared quota calculation for both gates. It credits only a verified,
+successful matching deployment in the selected subscription and resource group,
+checks increases against the remaining quota, and aggregates deployments using
+the same quota pool. Fresh allocations and unverified or changed targets still
+need their full capacity. Model availability checks remain in place.
+For older releases, record this as a preflight limitation, not successful hosted
+deployment acceptance.</p>
+<h3 id="foundry-rejects-evaluation-api-key-creation">Foundry rejects evaluation API-key creation</h3>
+<p><strong>Message.</strong> <code>Failed to list key. disableLocalAuth is set to be true</code>.</p>
+<p><strong>Cause.</strong> The Foundry account requires Microsoft Entra ID. In v4.2.2,
+post-provision still attempts to copy an evaluation API key to Key Vault.
+Its final success message does not prove that this secret was created.
+This does not require enabling key authentication for the application.</p>
+<p><strong>Fix.</strong> Keep local authentication disabled and use Microsoft Entra ID for
+evaluation clients. Agent Landing Zone <strong>v4.2.3</strong> includes the correction tracked in
+<a href="https://github.com/Azure/agent-landing-zone/pull/773">agent-landing-zone#773</a>.
+The shipped code checks the account's authentication setting, explicitly reports key injection
+as not applicable for Entra-only accounts, and fails on unexpected key or
+Key Vault errors. For older releases, record this post-provision limitation
+separately from application runtime results.</p>
+<h3 id="administrative-panel-cannot-resolve-its-cosmos-database">Administrative panel cannot resolve its Cosmos database</h3>
+<p><strong>Message.</strong> <code>DEPLOY_ADMINISTRATIVE_PANEL is true but DATABASE_ACCOUNT_NAME is not set</code>.</p>
+<p><strong>Cause.</strong> In v4.2.2, post-provision publishes the resolved account and database
+under <code>DATABASE_ACCOUNT_NAME</code> and <code>DATABASE_NAME</code> in App Configuration, but
+panel role assignment expects them in the process environment.</p>
+<p><strong>Fix.</strong> Confirm these two non-secret settings under label <code>agent-lz</code> in the
+selected environment's App Configuration. For a split recovery, supply those
+same values to <code>config.panel.setup</code>. Do not infer the database name from a
+resource-name pattern or widen the grants to the account scope. Agent Landing Zone
+<strong>v4.2.3</strong> includes the correction
+in <a href="https://github.com/Azure/agent-landing-zone/pull/773">agent-landing-zone#773</a>.
+The shipped code reads the published settings when process inputs are absent and preserves the
+existing container-scoped roles.</p>
+<h3 id="missing-endpoint-output">Missing endpoint output</h3>
+<p><strong>Message.</strong></p>
+<div class="highlight"><pre><span></span><code>Missing &lt;KEY&gt;. Run provisioning and load the selected azd environment outputs before this stage.
+</code></pre></div>
+<p><strong>Cause.</strong> The stage needs an output that the selected <code>azd</code> environment does not have: <code>APP_CONFIG_ENDPOINT</code>, <code>AZURE_AI_PROJECT_ENDPOINT</code>, or <code>AZURE_CONTAINER_REGISTRY_ENDPOINT</code>.</p>
+<p><strong>Fix.</strong> Confirm the environment with <code>azd env select &lt;name&gt;</code>, then run <code>azd provision</code>. If you moved to another machine, run <code>azd env refresh</code> to load the outputs.</p>
+<h3 id="private-post-provision-prerequisites-failed">Private post-provision prerequisites failed</h3>
+<p><strong>Message.</strong></p>
+<div class="highlight"><pre><span></span><code>Private post-provision prerequisites failed. Connect through VPN/VNet and rerun postProvision; configuration has not started.
+</code></pre></div>
+<p><strong>Cause.</strong> Provisioning completed, but the host cannot reach App Configuration on the private network. No configuration was applied.</p>
+<p><strong>Fix.</strong> Connect through the jumpbox, VPN, or a peered VNet, then run:</p>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>hooks<span class="w"> </span>run<span class="w"> </span>postprovision
+</code></pre></div>
+<h3 id="post-provision-was-deferred">Post-provision was deferred</h3>
+<p><strong>Message.</strong></p>
+<div class="highlight"><pre><span></span><code>Post-provision configuration explicitly deferred; application setup is incomplete.
+</code></pre></div>
+<p><strong>Cause.</strong> With isolation enabled, an explicit deferral skips configuration
+and exits the hook successfully. <code>RUN_FROM_JUMPBOX</code> is <code>false</code> (or <code>0</code>, <code>no</code>,
+<code>skip</code>), or <code>AZURE_SKIP_NETWORK_ISOLATION_WARNING</code> is truthy while
+<code>RUN_FROM_JUMPBOX</code> is not truthy. A truthy <code>RUN_FROM_JUMPBOX</code> requests the
+connectivity check instead. This warning does not prove that setup ran.</p>
+<p><strong>Fix.</strong> Finish the configuration from a connected host. See <a href="../network-isolation/#post-provision-can-be-deferred">Post-provision can be deferred</a> and <a href="../operations/#complete-a-deferred-post-provision">Complete a deferred post-provision</a>.</p>
+<h3 id="network_isolation-is-not-a-boolean"><code>NETWORK_ISOLATION</code> is not a boolean</h3>
+<p><strong>Cause.</strong> The value is something other than <code>true</code> or <code>false</code>.</p>
+<p><strong>Fix.</strong></p>
+<div class="highlight"><pre><span></span><code>azd<span class="w"> </span>env<span class="w"> </span><span class="nb">set</span><span class="w"> </span>NETWORK_ISOLATION<span class="w"> </span><span class="nb">true</span><span class="w">   </span><span class="c1"># or false</span>
+</code></pre></div>
+<h3 id="provisioning-fails-in-azure">Provisioning fails in Azure</h3>
+<p><strong>Cause.</strong> Common causes are model quota in the selected region, a resource name that is already taken, or a policy that denies a resource configuration.</p>
+<p><strong>Fix.</strong> Read the failed operation in the Azure portal under <strong>Resource group &gt; Deployments</strong>. For quota, choose another region or request more capacity. Then run <code>azd provision</code> again. Provisioning is incremental, but a completed ARM deployment does not prove that post-provision or application deployment succeeded.</p>
+<h2 id="runtime">Runtime</h2>
+<h3 id="the-orchestrator-returns-http-422">The orchestrator returns HTTP 422</h3>
+<p><strong>Cause.</strong> The stateless <strong>Responses 2.0.0</strong> adapter rejects a non-null
+<code>previous_response_id</code>. It can also return 422 for invalid input, such as
+an empty ask or a message array that does not end with a user message.
+Top-level <code>conversation</code> is ignored by the pinned adapter, not a reason
+for that rejection.</p>
+<p><strong>Fix.</strong> Read the returned validation detail, remove state selectors, and
+send valid, complete, ordered context in each request. The pinned UI uses
+<code>/invocations?api-version=v1</code>, which has its own request shape. Do not
+interchange the two request bodies.
+See <a href="../hosted-agents/#calling-the-agent">Calling the agent</a>.</p>
+<h3 id="hosted-chat-works-but-history-is-unavailable">Hosted chat works but history is unavailable</h3>
+<p><strong>Cause.</strong> The hosted runtime is stateless, and the UI does not register
+the classic orchestrator/Dapr history data layer for <code>CHAT_BACKEND=hosted_agent</code>.
+Without separately activated continuity, multi-turn context is confined
+to the active UI session. A reload, new chat or browser restart is not a
+durable-history test. Application Cosmos DB in <code>hosted-panel</code> stores owner
+and feedback metadata, not transcripts.</p>
+<p><strong>Fix.</strong> Check the intended continuity and panel gates, owner binding and
+agent-scoped permissions. Disabled panel history surfaces return 503.
+Continuity requires successful configuration and activation, and invalid
+owner-binding configuration can prevent UI startup. Rerun the matching provision/deploy workflow after deliberate
+configuration changes, and verify same-owner access and cross-user denial.
+Do not register the classic history layer, grant broad conversation access
+to the hosted container, or infer history acceptance from a greeting.
+Foundry Agent Service's separate backing resources do not by themselves
+enable UI history. See <a href="../hosted-agents/#calling-the-agent">Calling the agent</a>.</p>
+<h3 id="the-application-starts-but-does-not-answer">The application starts but does not answer</h3>
+<p>Check, in this order:</p>
+<ol>
+<li>The intended Container App revision and image are healthy, or the routed Foundry agent version is ready. An older placeholder's HTTP 200 is not enough. See <a href="../operations/#check-application-health">Check application health</a>.</li>
+<li>The logs show the startup sequence and no configuration errors. See <a href="../operations/#stream-logs-from-a-container-app">Stream logs from a container app</a>.</li>
+<li>Shared runtime settings are published under label <code>agent-lz</code>, but effective values depend on the <a href="../configuration/#runtime-settings">actual component selectors and overwrite behavior</a>. After changing a setting, restart the affected Container App revision or redeploy the hosted version as appropriate. See <a href="../operations/#change-a-runtime-setting">Change a runtime setting</a>.</li>
+<li>Application Insights shows the failing dependency. Use the queries in <a href="../operations/#monitoring">Monitoring</a>.</li>
+</ol>
+<h3 id="access-denied-between-services">Access denied between services</h3>
+<p><strong>Cause.</strong> A managed identity is missing a role, or a role assignment has not propagated yet. New assignments can take several minutes.</p>
+<p><strong>Fix.</strong> Compare the assignments with <a href="../operations/#identity-and-roles">Identity and roles</a>. Wait a few minutes and retry before adding roles manually.</p>
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="../network-isolation/">Network isolation</a></li>
+<li><a href="../operations/">Operations</a></li>
+<li><a href="../configuration/">Configuration</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <div style="
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  text-align: center;
+  font-size: 0.95em;
+  padding: 1em 0;
+">
+  © 2026 Azure AI Landing Zones
+</div>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.icon", "content.iconify", "navigation.tracking", "content.code.annotate", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
